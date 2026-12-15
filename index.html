@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumit Kumar Das</title>
+<meta name="description" content="Sumit Kumar Das, InnoCORE Postdoctoral Researcher at KAIST. Computational biomechanics, multiscale modeling, isogeometric analysis and computational contact mechanics.">
+<meta name="author" content="Sumit Kumar Das">
+<meta property="og:title" content="Sumit Kumar Das">
+<meta property="og:description" content="InnoCORE Postdoctoral Researcher, Department of Mechanical Engineering, KAIST. Computational biomechanics, isogeometric analysis and contact mechanics.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://kdsumit.github.io/">
+<meta property="og:image" content="https://kdsumit.github.io/photo.jpg">
+<meta name="theme-color" content="#F5F7FA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318202E'/%3E%3Cpath d='M5 23 C9 5 15 6 16 16 S23 27 27 9' fill='none' stroke='%23E2566F' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sumit Kumar Das",
+  "jobTitle": "InnoCORE Postdoctoral Researcher",
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "Korea Advanced Institute of Science and Technology (KAIST)"},
+  "alumniOf": ["Indian Institute of Technology Guwahati", "Birsa Institute of Technology Sindri"],
+  "email": "mailto:sumitkumardas@kaist.ac.kr",
+  "url": "https://kdsumit.github.io/",
+  "sameAs": [
+    "https://orcid.org/0000-0002-7248-2892",
+    "https://scholar.google.com/citations?user=N7bO5sUAAAAJ",
+    "https://www.researchgate.net/profile/Sumit-Das-15",
+    "https://www.linkedin.com/in/sumit-kumar-das/"
+  ]
+}
+</script>
+
+<script>
+  /* Apply the saved or system colour theme before the page paints */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+
+<style>
+  /* ============ Theme ============ */
+  :root {
+    --paper: #F5F7FA;
+    --panel: #FFFFFF;
+    --ink: #18202E;
+    --muted: #586374;
+    --rule: #D8DEE6;
+    --soft: #EAEEF3;
+    --cobalt: #2840C2;
+    --cobalt-soft: #E6EAFB;
+    --vessel: #A8233A;
+    --grid: #EDF0F4;
+    --body: #E3E8EE;
+    --body-stroke: #9AA4B2;
+    --serif: "Spectral", Georgia, serif;
+    --cond: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+    --measure: 40rem;
+    --wide: 72rem;
+  }
+  [data-theme="dark"] {
+    --paper: #121A26;
+    --panel: #192332;
+    --ink: #E4E9F0;
+    --muted: #9AA6B6;
+    --rule: #2A3647;
+    --soft: #202B3C;
+    --cobalt: #93A6FF;
+    --cobalt-soft: #233056;
+    --vessel: #EE6F86;
+    --grid: #1F2A3A;
+    --body: #263244;
+    --body-stroke: #55657B;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.75rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .2s, color .2s;
+  }
+  a { color: var(--cobalt); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+  img { max-width: 100%; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .5rem 1rem; z-index: 50; }
+  .skip:focus { left: 1rem; top: .5rem; }
+
+  /* ============ Top bar ============ */
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar-inner {
+    max-width: var(--wide); margin: 0 auto; padding: 0.65rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .home { font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; font-size: 1.05rem; }
+  .bar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 1.1rem; font-family: var(--cond); font-size: 0.98rem; }
+  .bar nav a { color: var(--muted); text-decoration: none; padding: .15rem 0; border-bottom: 2px solid transparent; }
+  .bar nav a:hover { color: var(--ink); }
+  .bar nav a.current { color: var(--ink); border-bottom-color: var(--vessel); }
+  .tools { display: flex; align-items: center; gap: .5rem; }
+  .icon-btn {
+    width: 2.2rem; height: 2.2rem; display: inline-grid; place-items: center;
+    background: transparent; border: 1px solid var(--rule); border-radius: 50%;
+    color: var(--ink); cursor: pointer; padding: 0;
+  }
+  .icon-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+  .icon-btn svg { width: 1.05rem; height: 1.05rem; }
+  .menu-btn { display: none; }
+  [data-theme="dark"] .sun, [data-theme="light"] .moon { display: none; }
+
+  /* ============ Hero ============ */
+  .hero {
+    max-width: var(--wide); margin: 0 auto; padding: 4rem 1.5rem 2.5rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.6vw, 4.3rem);
+    font-weight: 500; line-height: 1.02; letter-spacing: -0.02em;
+    margin: 0 0 1.1rem;
+  }
+  .hero .role { font-size: 1.3rem; margin: 0 0 .2rem; }
+  .hero .place { color: var(--muted); margin: 0 0 1.25rem; max-width: 34rem; }
+  .hero .now {
+    margin: 0 0 1.6rem; padding: .7rem 1rem; max-width: 34rem;
+    border-left: 3px solid var(--vessel); background: var(--panel);
+    font-size: 1.02rem; line-height: 1.55;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; font-family: var(--cond); }
+  .links a {
+    display: inline-flex; align-items: center; gap: .4rem; padding: 0.38rem 0.85rem;
+    border: 1px solid var(--rule); border-radius: 999px; background: var(--panel);
+    color: var(--ink); text-decoration: none; font-size: 0.97rem;
+  }
+  .links a:hover { border-color: var(--cobalt); color: var(--cobalt); }
+  .links a.primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .links a.primary:hover { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .links svg { width: 1rem; height: 1rem; }
+  .links li[hidden] { display: none; }
+
+  figure.spline { margin: 0; }
+  .spline svg {
+    width: 100%; height: auto; display: block;
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 8px;
+    touch-action: none;
+  }
+  .spline .grid line { stroke: var(--grid); stroke-width: 1; }
+  .spline .poly { fill: none; stroke: var(--cobalt); stroke-width: 1.2; stroke-dasharray: 5 5; }
+  .spline .curve { fill: none; stroke: var(--vessel); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .spline .pen { fill: none; stroke: var(--ink); stroke-width: 6.5; stroke-linecap: round; }
+  .spline .body { fill: var(--body); stroke: var(--body-stroke); stroke-width: 1.2; }
+  .spline .cp { fill: var(--panel); stroke: var(--cobalt); stroke-width: 2; cursor: grab; }
+  .spline .cp:hover, .spline .cp.active { fill: var(--cobalt); }
+  .spline .cp:focus { outline: none; }
+  .spline .cp:focus-visible { stroke-width: 4; fill: var(--cobalt); }
+  .spline .tag { font-family: var(--cond); font-size: 13px; fill: var(--muted); }
+  .spline figcaption { font-size: 0.95rem; color: var(--muted); margin-top: 0.6rem; line-height: 1.5; }
+  .spline figcaption output { color: var(--ink); font-family: var(--cond); white-space: nowrap; }
+  .spline .reset { font: inherit; font-family: var(--cond); color: var(--cobalt); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .spline .curve.intro { animation: draw 1.6s ease-out both; }
+    @keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+  }
+
+  /* Affiliation strip: logos if uploaded, names otherwise */
+  .affil { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem 3rem; }
+  .affil ul {
+    list-style: none; margin: 0; padding: 1.1rem 0 0; border-top: 1px solid var(--rule);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.25rem;
+  }
+  .affil a { display: flex; align-items: center; text-decoration: none; color: var(--muted); font-family: var(--cond); font-size: .98rem; }
+  .affil a:hover { color: var(--ink); }
+  .logo img { height: 4rem; width: auto; display: block; }
+  @media (max-width: 600px) { .logo img { height: 3rem; } }
+  [data-theme="dark"] .logo img { background: #fff; padding: .25rem .4rem; border-radius: 4px; }
+  /* Logos with white lettering (POSEIDON) sit on a dark plate in both themes */
+  .logo.on-dark img, [data-theme="dark"] .logo.on-dark img { background: #18202E; padding: .3rem .65rem; border-radius: 4px; }
+  .logo:not(.nologo) .logo-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* ============ Sections ============ */
+  main { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem 3rem; }
+  main > section {
+    padding: 3.25rem 0 1.5rem; border-top: 1px solid var(--rule);
+    display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 3rem;
+  }
+  main > section > h2 { margin: 0.1rem 0 1rem; font-size: 1.55rem; font-weight: 500; line-height: 1.2; }
+  .col { max-width: var(--measure); min-width: 0; }
+  .col.wide { max-width: 50rem; }
+  .col > :first-child { margin-top: 0; }
+  h3 { font-size: 1.15rem; font-weight: 600; margin: 2.2rem 0 0.8rem; line-height: 1.35; }
+  p { margin: 0 0 1rem; }
+  ul { padding-left: 1.2rem; }
+  li { margin-bottom: .25rem; }
+  .muted { color: var(--muted); }
+  .small { font-size: 1rem; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .portrait {
+    width: 10rem; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; position: relative;
+    background: var(--soft); display: grid; place-items: center;
+    font-family: var(--cond); color: var(--muted); font-size: 2rem;
+  }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0.4rem 0 1.25rem; font-family: var(--cond); font-size: 0.95rem; }
+  .tags li { margin: 0; padding: 0.15rem 0.65rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--panel); }
+  .label { color: var(--muted); margin: 0; }
+
+  /* Dated rows (news, positions, awards...) */
+  .rows { list-style: none; padding: 0; margin: 0; }
+  .rows > li { display: grid; grid-template-columns: 9.6rem minmax(0, 1fr); gap: 1.25rem; padding: 0 0 1.25rem; margin: 0; }
+  .rows .when { font-family: var(--cond); font-size: 0.95rem; color: var(--muted); padding-top: 0.2rem; white-space: nowrap; }
+  .rows strong { font-weight: 600; }
+  .rows p { margin: 0.1rem 0 0; }
+  .rows ul { margin: 0.45rem 0 0; }
+  .rows .logo-row { display: flex; gap: .75rem; align-items: center; margin-top: .5rem; }
+  .rows .logo-row img { height: 2rem; width: auto; }
+  [data-theme="dark"] .rows .logo-row img { background: #fff; padding: .2rem .35rem; border-radius: 3px; }
+  .news .what { font-size: 1.05rem; }
+
+  /* Research themes */
+  .theme { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+  .theme .kicker { font-family: var(--cond); color: var(--vessel); font-size: 1rem; margin: 0 0 .2rem; }
+  .theme h3 { margin-top: 0; font-size: 1.3rem; font-weight: 500; }
+  .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 24rem)); gap: 1rem; margin: .5rem 0 1rem; }
+  .figs figure { margin: 0; }
+  .figs img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+  .figs figcaption { font-size: .95rem; color: var(--muted); margin-top: .4rem; line-height: 1.45; }
+
+  /* Publications */
+  .metrics { font-size: 1.05rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.25rem 0 1.5rem; font-family: var(--cond); }
+  .filters button {
+    font: inherit; font-size: .97rem; cursor: pointer;
+    padding: .32rem .85rem; border-radius: 999px;
+    border: 1px solid var(--rule); background: var(--panel); color: var(--ink);
+  }
+  .filters button:hover { border-color: var(--cobalt); }
+  .filters button[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  [data-theme="dark"] .filters button[aria-pressed="true"] { color: #121A26; }
+  .filters .count { color: var(--muted); align-self: center; margin-left: .35rem; font-size: .95rem; }
+  .pub-group[hidden] { display: none; }
+  .pubs { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .pubs > li {
+    display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 1rem;
+    padding: .95rem 0; border-bottom: 1px solid var(--soft); margin: 0;
+  }
+  .pubs > li:last-child { border-bottom: 0; }
+  .pubs > li[hidden] { display: none; }
+  /* A paper reached from a link in the Research section is briefly highlighted */
+  .pubs > li:target { background: var(--cobalt-soft); border-radius: 4px; box-shadow: 0 0 0 .5rem var(--cobalt-soft); }
+  .pubs .yr { font-family: var(--cond); color: var(--muted); font-size: .97rem; padding-top: .15rem; }
+  .pubs .title { display: block; font-weight: 500; line-height: 1.45; }
+  .pubs .authors { display: block; font-size: 1rem; margin-top: .15rem; }
+  .pubs .authors strong { font-weight: 600; }
+  .pubs .authors u { text-decoration-color: var(--vessel); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  .pubs .venue { display: block; font-size: 1rem; color: var(--muted); }
+  .pubs .venue em { color: var(--ink); }
+  .pubs .acts { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: .35rem; font-family: var(--cond); font-size: .95rem; }
+  .badge {
+    display: inline-block; font-family: var(--cond); font-size: .82rem; line-height: 1.3;
+    padding: .05rem .45rem; border-radius: 3px; vertical-align: .12em; margin-left: .35rem;
+    background: var(--cobalt-soft); color: var(--cobalt); white-space: nowrap;
+  }
+  .badge.award { background: color-mix(in srgb, var(--vessel) 14%, transparent); color: var(--vessel); }
+
+  details { margin: .25rem 0 1rem; }
+  summary {
+    cursor: pointer; font-family: var(--cond); color: var(--cobalt);
+    display: inline-block; padding: 0.3rem 0; list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+ "; }
+  details[open] summary::before { content: "\2212  "; }
+  details[open] summary .closed, details:not([open]) summary .open { display: none; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.6rem 1.25rem; margin: 0; }
+  .skills dt { font-family: var(--cond); color: var(--muted); font-size: 0.97rem; padding-top: 0.15rem; }
+  .skills dd { margin: 0; }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.25rem; }
+  .gallery figure { margin: 0; }
+  .gallery .frame { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: var(--soft); border: 1px solid var(--rule); }
+  .gallery .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery .play {
+    position: absolute; inset: 0; margin: auto; width: 3.6rem; height: 3.6rem; border-radius: 50%;
+    background: rgba(24, 32, 46, .82); display: grid; place-items: center;
+  }
+  .gallery a.frame:hover .play { background: var(--vessel); }
+  .gallery .play svg { width: 1.4rem; height: 1.4rem; fill: #fff; margin-left: .2rem; }
+  .gallery figcaption { margin-top: .5rem; font-size: 1rem; line-height: 1.4; }
+  .gallery figcaption span { display: block; color: var(--muted); font-size: .93rem; font-family: var(--cond); }
+  .gallery figure[hidden] { display: none; }
+  /* Slideshows: photos are stacked and cross-fade */
+  .slides img { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
+  .slides img.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .slides img { transition: none; } }
+  .slides .nav {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(24, 32, 46, .6); color: #fff; display: grid; place-items: center;
+    opacity: 0; transition: opacity .2s;
+  }
+  .slides .nav svg { width: 1rem; height: 1rem; }
+  .slides .prev { left: .5rem; }
+  .slides .next { right: .5rem; }
+  .slides:hover .nav, .slides:focus-within .nav { opacity: 1; }
+  @media (hover: none) { .slides .nav { opacity: .85; } }
+  .slides .nav:hover { background: rgba(24, 32, 46, .85); }
+  .slides .dots { position: absolute; left: 0; right: 0; bottom: .55rem; z-index: 2; display: flex; justify-content: center; gap: .4rem; }
+  .slides .dots button {
+    width: .55rem; height: .55rem; padding: 0; border-radius: 50%; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, .9); background: rgba(255, 255, 255, .35);
+  }
+  .slides .dots button[aria-current="true"] { background: #fff; }
+
+  blockquote { margin: 1.5rem 0 0; padding: 0 0 0 1.1rem; border-left: 3px solid var(--rule); font-style: italic; color: var(--muted); }
+  blockquote cite { display: block; font-style: normal; font-family: var(--cond); font-size: .95rem; margin-top: .3rem; }
+
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2.5rem; }
+  .contact-grid h3 { margin: 0 0 .4rem; font-size: 1.02rem; }
+  .contact-grid ul { list-style: none; padding: 0; margin: 0; }
+
+  footer { border-top: 1px solid var(--rule); }
+  .foot { max-width: var(--wide); margin: 0 auto; padding: 2rem 1.5rem 2.75rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.95rem; }
+  .foot a { color: var(--muted); }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 1080px) {
+    .bar nav { gap: .15rem .85rem; font-size: .93rem; }
+  }
+  @media (max-width: 960px) {
+    .menu-btn { display: inline-grid; }
+    .bar nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--paper); border-bottom: 1px solid var(--rule); padding: .5rem 1.5rem 1rem;
+      font-size: 1.05rem;
+    }
+    .bar nav.open { display: flex; }
+    .bar nav a { padding: .55rem 0; border-bottom: 1px solid var(--soft); }
+    .bar nav a.current { border-bottom-color: var(--soft); color: var(--vessel); }
+    .hero { grid-template-columns: 1fr; padding-top: 2.75rem; gap: 2rem; }
+    main > section { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 1.0625rem; }
+    .rows > li { grid-template-columns: 1fr; gap: 0.1rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; gap: 0.1rem; }
+    .skills dd { margin-bottom: 0.75rem; }
+    .pubs > li { grid-template-columns: 1fr; gap: .1rem; }
+    .posts li { flex-direction: column; gap: .1rem; }
+    .spline .cp { r: 16px; }
+  }
+  @media print {
+    .bar, figure.spline, .filters, .gallery, .tools { display: none !important; }
+    body { background: #fff; color: #000; }
+    details > *:not(summary) { display: block; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ======================= TOP BAR ======================= -->
+<header class="bar">
+  <div class="bar-inner">
+    <a class="home" href="#top">Sumit Kumar Das</a>
+    <nav id="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#talks">Talks</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch between light and dark theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<div class="hero" id="top">
+  <div>
+    <h1>Sumit Kumar Das</h1>
+    <p class="role">InnoCORE Postdoctoral Researcher</p>
+    <p class="place">Department of Mechanical Engineering<br>Korea Advanced Institute of Science and Technology (KAIST)<br>Daejeon, Republic of Korea</p>
+    <ul class="links">
+      <li><a class="primary" href="mailto:sumitkumardas@kaist.ac.kr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=N7bO5sUAAAAJ">Google Scholar</a></li>
+      <li><a href="https://orcid.org/0000-0002-7248-2892">ORCID</a></li>
+      <li><a href="https://www.researchgate.net/profile/Sumit-Das-15">ResearchGate</a></li>
+      <li><a href="https://www.linkedin.com/in/sumit-kumar-das/">LinkedIn</a></li>
+      <!-- The CV button appears automatically when cv.pdf is in the repository, and hides when it is not. -->
+      <li id="cv-link" hidden><a href="cv.pdf">CV (PDF)</a></li>
+    </ul>
+  </div>
+
+  <figure class="spline">
+    <svg id="nurbs" viewBox="0 0 600 400" role="img" aria-labelledby="nurbs-desc">
+      <desc id="nurbs-desc">An interactive cubic NURBS curve with seven draggable control points above a rigid circular body.</desc>
+      <g class="grid" id="grid"></g>
+      <circle class="body" cx="300" cy="405" r="150"/>
+      <text class="tag" x="300" y="355" text-anchor="middle">rigid body</text>
+      <polyline class="poly" id="poly"/>
+      <path class="pen" id="pen"/>
+      <path class="curve intro" id="curve"/>
+      <g id="cps"></g>
+    </svg>
+    <figcaption>A cubic NURBS curve, the building block of isogeometric analysis, and its control polygon. Drag a control point (or focus it and use the arrow keys) toward the rigid body. The dark segment shows where the curve would penetrate it, which a contact algorithm must prevent. <output id="gap" aria-live="polite"></output> <button type="button" class="reset" id="reset">Reset</button></figcaption>
+  </figure>
+</div>
+
+<!-- Affiliation logos. Upload the files in images/logos/ to show logos; until then the names are shown. -->
+<div class="affil" aria-label="Affiliations">
+  <ul>
+    <li><a href="https://www.kaist.ac.kr/" class="logo"><img src="images/logos/kaist.png" alt="KAIST" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="logo-text">KAIST</span></a></li>
+    <li><a href="https://www.iitg.ac.in/" class="logo square"><img src="images/logos/iitg.png" alt="IIT Guwahati" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="logo-text">IIT Guwahati</span></a></li>
+    <li><a href="https://www.bitsindri.ac.in/" class="logo square"><img src="images/logos/bitsindri.png" alt="BIT Sindri" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="logo-text">BIT Sindri</span></a></li>
+  </ul>
+</div>
+
+<main id="main">
+
+<!-- ======================= ABOUT ======================= -->
+<section id="about">
+  <h2>About</h2>
+  <div class="col wide">
+    <div class="about-grid">
+      <!-- Photo: upload photo.jpg next to index.html. The initials show until then. -->
+      <div class="portrait"><img src="photo.jpg" alt="Portrait of Sumit Kumar Das" onerror="this.remove()"><span aria-hidden="true">SKD</span></div>
+      <div>
+        <p>I am an InnoCORE Postdoctoral Researcher in the Department of Mechanical Engineering at KAIST, working with <a href="mailto:kim.hyunjin@kaist.ac.kr">Prof. Hyun Jin Kim</a> in the <a href="https://cmb.kaist.ac.kr/">Computational Mechanics and Biomechanics Laboratory</a> at the <a href="https://poseidon-kaist.co.kr/">POSEIDON Center</a>. My current research is on multiscale computational modeling of neurovascular coupling and cerebral blood flow regulation.</p>
+        <p>I received my Ph.D. in Mechanical Engineering from IIT Guwahati, where I worked with <a href="mailto:ssg@iitg.ac.in">Prof. Sachin Singh Gautam</a> on modeling and simulating nonlinear contact and impact problems. My thesis developed NURBS enrichment strategies that make isogeometric simulations of large deformation contact more robust and efficient, and I contributed contact algorithms to ISRO's <a href="https://feast.vssc.gov.in/">FEAST</a> finite element software.</p>
+        <p>Before my Ph.D., I completed a B.Tech. in Mechanical Engineering at BIT Sindri and worked as a Graduate Engineer Trainee at Camfil India, after internships at Tata Steel and Lafarge India.</p>
+        <p class="label">Research Interests</p>
+        <ul class="tags">
+          <li>Computational Biomechanics</li>
+          <li>Cerebrovascular Biomechanics</li>
+          <li>Multiscale Modeling</li>
+          <li>Computational Solid Mechanics</li>
+          <li>Computational Contact Mechanics</li>
+          <li>Nonlinear Finite Element Methods</li>
+          <li>Isogeometric Analysis</li>
+        </ul>
+        <p class="label">Outside the lab</p>
+        <p>I enjoy technology, music, nature, travel and books, and I write occasionally on <a href="https://medium.com/@sumitkumardas">Medium</a> about computational mechanics and LaTeX. I also compete in strength sports: gold in powerlifting (U59) and bronze in weightlifting (U67) at the IIT Guwahati annual sports meet in 2025, after a bronze in powerlifting in 2024.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= NEWS ======================= -->
+<!-- To add news: copy one <li> block, paste it at the top of the list and edit it. -->
+<section id="news">
+  <h2>News</h2>
+  <div class="col">
+    <ul class="rows news">
+      <li><span class="when">Nov 2026</span><div class="what">Attended the KSME Annual Meeting 2026 in Jeju and became a Regular Member of the Korean Society of Mechanical Engineers.</div></li>
+      <li><span class="when">Nov 2026</span><div class="what">Presented <em>Exploring multiscale neurovascular coupling: current understanding and research questions</em> at the CMB Laboratory, KAIST.</div></li>
+      <li><span class="when">Oct 2026</span><div class="what">Attended the 2026 InnoCORE POSEIDON Center Workshop at KAIST.</div></li>
+      <li><span class="when">Oct 2026</span><div class="what">Joined KAIST as an InnoCORE Postdoctoral Researcher in Prof. Hyun Jin Kim's laboratory.</div></li>
+      <li><span class="when">Aug 2026</span><div class="what">Completed my Ph.D. at IIT Guwahati. The <a href="https://gyan.iitg.ac.in/handle/123456789/3610">thesis</a> is available in the institute repository.</div></li>
+      <li><span class="when">2026</span><div class="what">Paper on <a href="https://doi.org/10.1002/nme.70328">isogeometric self-contact</a> published in the <em>International Journal for Numerical Methods in Engineering</em>.</div></li>
+    </ul>
+    <details>
+      <summary><span class="closed">Show earlier news</span><span class="open">Hide earlier news</span></summary>
+      <ul class="rows news">
+        <li><span class="when">2026</span><div class="what"><em>IGrNet</em>, a graph neural network for classifying NURBS elements in contact analysis, published in <a href="https://doi.org/10.1016/j.cma.2025.118539"><em>CMAME</em></a>.</div></li>
+        <li><span class="when">Dec 2025</span><div class="what">Our work on varying-order NURBS discretization for 2D self-contact was presented at ICCMS 2025, IIT Bhubaneswar.</div></li>
+        <li><span class="when">Jul 2025</span><div class="what">Adaptive NURBS contact enrichment presented at the 8th International Conference on Computational Contact Mechanics in Munich.</div></li>
+        <li><span class="when">2025</span><div class="what">Adaptive NURBS contact enrichment paper published in <a href="https://doi.org/10.1016/j.cma.2025.118313"><em>CMAME</em></a>.</div></li>
+        <li><span class="when">Aug 2024</span><div class="what">Presented at ICTAM 2024 in Daegu, supported by a student support grant.</div></li>
+        <li><span class="when">May 2024</span><div class="what">Presented at CMIS 2024 in Lyon with international travel support from SERB.</div></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ======================= RESEARCH ======================= -->
+<section id="research">
+  <h2>Research</h2>
+  <div class="col wide">
+
+    <div class="theme">
+      <div>
+        <p class="kicker">Current research, KAIST</p>
+        <h3>Multiscale Modeling of Neurovascular Coupling</h3>
+        <p>When a region of the brain becomes active, nearby blood vessels dilate within seconds to deliver more oxygen and glucose. This response, called neurovascular coupling, keeps neurons supplied with energy and is also the signal that functional brain imaging relies on. It spans scales from single neurons to entire vascular networks, which makes it hard to study with experiments alone.</p>
+        <p>My goal is a multiscale computational model that couples neuronal electrophysiology and energy metabolism to blood flow in the cerebral vasculature. The approach builds on the CMB Laboratory's blood flow solver, synthetic vascular tree generation and fluid–structure interaction framework.</p>
+      </div>
+      <!-- Optional figure: upload images/research/neurovascular.jpg -->
+      <div class="figs">
+        <figure><img src="images/research/neurovascular.jpg" alt="Simulated cerebral vascular network" onerror="this.closest('figure').remove()"><figcaption>Simulated cerebral vascular network.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="theme">
+      <div>
+        <p class="kicker">Ph.D. research, IIT Guwahati</p>
+        <h3>Isogeometric Analysis of Large Deformation Contact</h3>
+        <p>Contact happens between two bodies, between two parts of the same body (self-contact), or across many bodies at once. Simulating it means finding where surfaces touch and stopping them from passing through each other, often with friction and large deformation. That is hard to solve analytically, so numerical methods such as the finite element method are used.</p>
+        <p>Standard finite elements approximate the geometry, which introduces error right at the contact surface. Isogeometric analysis, introduced by Hughes and co-workers in 2005, uses the same NURBS functions as CAD to describe both the exact geometry and the solution. My Ph.D. research made isogeometric contact cheaper and more reliable:</p>
+        <ul>
+          <li>an adaptive NURBS contact enrichment technique that adds resolution only where contact happens (<a href="#pub-cmame2025">CMAME 2025</a>);</li>
+          <li>a varying-order NURBS discretization for 3D large deformation frictional contact (<a href="#pub-imeche2026">IMechE Part C 2026</a>);</li>
+          <li>a robust adaptive framework for large deformation self-contact (<a href="#pub-ijnme2026">IJNME 2026</a>);</li>
+          <li>a detailed isogeometric study of frictional Hertz contact (<a href="#pub-tribo2024">Tribology International 2024</a>) and a systematic review of isogeometric contact analysis (<a href="#pub-acme2024">ACME 2024</a>);</li>
+          <li>contact algorithms and validation for ISRO's <a href="https://feast.vssc.gov.in/">FEAST</a> finite element software, within two funded <a href="#projects">research projects</a>.</li>
+        </ul>
+        <p class="muted small">Thesis: <a href="https://gyan.iitg.ac.in/handle/123456789/3610"><em>Robust and Efficient NURBS Enrichment Strategies for Large Deformation Contact Problems</em></a>, IIT Guwahati, 2026.</p>
+      </div>
+      <!-- Optional figures: upload images/research/contact.jpg and images/research/cantilever.jpg -->
+      <div class="figs">
+        <figure><img src="images/research/contact.jpg" alt="Isogeometric contact simulation" onerror="this.closest('figure').remove()"><figcaption>Isogeometric contact simulation.</figcaption></figure>
+        <figure><img src="images/research/cantilever.jpg" alt="Isogeometric analysis of a cantilever beam" onerror="this.closest('figure').remove()"><figcaption>Isogeometric analysis of a cantilever beam.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PUBLICATIONS ======================= -->
+<!-- To add a paper: copy one <li> block in the right list and edit it.
+     data-first="1" marks first-author papers for the filter; class "badge" adds a tag. -->
+<section id="publications">
+  <h2>Publications</h2>
+  <div class="col wide">
+    <p class="metrics">8 journal articles, 6 as first author. 84 citations and an h-index of 4 on <a href="https://scholar.google.com/citations?user=N7bO5sUAAAAJ">Google Scholar</a> (December 2026).</p>
+
+    <div class="filters" role="group" aria-label="Filter publications">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="journal" aria-pressed="false">Journal articles</button>
+      <button type="button" data-filter="proc" aria-pressed="false">Conference proceedings</button>
+      <button type="button" data-filter="first" aria-pressed="false">First author</button>
+      <button type="button" data-filter="featured" aria-pressed="false">Selected</button>
+      <span class="count" id="pub-count" aria-live="polite"></span>
+    </div>
+
+    <div class="pub-group" data-group="journal">
+      <h3>Journal Articles</h3>
+      <ol class="pubs">
+        <li id="pub-ijnme2026" data-type="journal" data-first="1" data-featured="1">
+          <span class="yr">2026</span>
+          <div>
+            <span class="title">A robust and adaptive isogeometric framework for large deformation self-contact problems </span>
+            <span class="authors"><strong>Sumit Kumar Das</strong>, Sachin Singh Gautam</span>
+            <span class="venue"><em>International Journal for Numerical Methods in Engineering</em> 127(8), e70328</span>
+            <span class="acts"><a href="https://doi.org/10.1002/nme.70328">doi:10.1002/nme.70328</a></span>
+          </div>
+        </li>
+        <li id="pub-imeche2026" data-type="journal" data-first="1">
+          <span class="yr">2026</span>
+          <div>
+            <span class="title">Varying-order isogeometric NURBS discretization for 3D large deformation frictional contact</span>
+            <span class="authors"><strong>Sumit Kumar Das</strong>, Sachin Singh Gautam</span>
+            <span class="venue"><em>Proceedings of the Institution of Mechanical Engineers, Part C: Journal of Mechanical Engineering Science</em> 240(6), 1983–2001</span>
+            <span class="acts"><a href="https://doi.org/10.1177/09544062251386273">doi:10.1177/09544062251386273</a></span>
+          </div>
+        </li>
+        <li data-type="journal">
+          <span class="yr">2026</span>
+          <div>
+            <span class="title">IGrNet: A robust graph neural network framework for classifying NURBS-based elements in isogeometric analysis with application to contact mechanics</span>
+            <span class="authors">Dipjyoti Nath, <strong>Sumit Kumar Das</strong>, Debanga Raj Neog, Sachin Singh Gautam</span>
+            <span class="venue"><em>Computer Methods in Applied Mechanics and Engineering</em> 450, 118539</span>
+            <span class="acts"><a href="https://doi.org/10.1016/j.cma.2025.118539">doi:10.1016/j.cma.2025.118539</a></span>
+          </div>
+        </li>
+        <li data-type="journal">
+          <span class="yr">2026</span>
+          <div>
+            <span class="title">Shape optimization of mechanical contact elements for uniform stress distribution using isogeometric analysis</span>
+            <span class="authors">Raja Sekhar Konatham, <strong>Sumit Kumar Das</strong>, Hari Kumar Voruganti, Sachin Singh Gautam</span>
+            <span class="venue"><em>Proceedings of the Institution of Mechanical Engineers, Part C: Journal of Mechanical Engineering Science</em>, Online First</span>
+            <span class="acts"><a href="https://doi.org/10.1177/09544062261501215">doi:10.1177/09544062261501215</a></span>
+          </div>
+        </li>
+        <li id="pub-cmame2025" data-type="journal" data-first="1" data-featured="1">
+          <span class="yr">2025</span>
+          <div>
+            <span class="title">A robust and efficient adaptive NURBS contact enrichment technique </span>
+            <span class="authors"><strong>Sumit Kumar Das</strong>, Sachin Singh Gautam</span>
+            <span class="venue"><em>Computer Methods in Applied Mechanics and Engineering</em> 446, 118313</span>
+            <span class="acts"><a href="https://doi.org/10.1016/j.cma.2025.118313">doi:10.1016/j.cma.2025.118313</a></span>
+          </div>
+        </li>
+        <li id="pub-tribo2024" data-type="journal" data-first="1" data-featured="1">
+          <span class="yr">2024</span>
+          <div>
+            <span class="title">A comprehensive isogeometric analysis of frictional Hertz contact problem </span>
+            <span class="authors"><strong>Sumit Kumar Das</strong>, Sachin Singh Gautam</span>
+            <span class="venue"><em>Tribology International</em> 200, 110078</span>
+            <span class="acts"><a href="https://doi.org/10.1016/j.triboint.2024.110078">doi:10.1016/j.triboint.2024.110078</a></span>
+          </div>
+        </li>
+        <li id="pub-acme2024" data-type="journal" data-first="1" data-featured="1">
+          <span class="yr">2024</span>
+          <div>
+            <span class="title">A systematic review of isogeometric contact analysis and its applications</span>
+            <span class="authors"><strong>Sumit Kumar Das</strong>, Sachin Singh Gautam</span>
+            <span class="venue"><em>Archives of Computational Methods in Engineering</em> 31(7), 4235–4267</span>
+            <span class="acts"><a href="https://doi.org/10.1007/s11831-024-10111-9">doi:10.1007/s11831-024-10111-9</a></span>
+          </div>
+        </li>
+        <li data-type="journal" data-first="1">
+          <span class="yr">2024</span>
+          <div>
+            <span class="title">Assessment of various isogeometric contact surface refinement strategies</span>
+            <span class="authors"><strong>Sumit Kumar Das</strong>, Vishal Agrawal, Sachin Singh Gautam</span>
+            <span class="venue"><em>Journal of the Brazilian Society of Mechanical Sciences and Engineering</em> 46(4), 175</span>
+            <span class="acts"><a href="https://doi.org/10.1007/s40430-024-04712-5">doi:10.1007/s40430-024-04712-5</a></span>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="pub-group" data-group="proc">
+      <h3>Conference Proceedings</h3>
+      <ol class="pubs">
+        <li data-type="proc" data-first="1">
+          <span class="yr">2026</span>
+          <div>
+            <span class="title">3D frictional contact using IGA</span>
+            <span class="authors"><strong>Sumit Kumar Das</strong>, Sachin Singh Gautam</span>
+            <span class="venue">In R. K. Tyagi, V. Kaushik, S. S. Gautam (eds.), <em>Advances in Engineering Design</em>, Select Proceedings of FLAME 2024, Lecture Notes in Mechanical Engineering, pp. 689–696, Springer, Singapore</span>
+            <span class="acts"><a href="https://doi.org/10.1007/978-981-96-8496-0_57">doi:10.1007/978-981-96-8496-0_57</a></span>
+          </div>
+        </li>
+        <li data-type="proc">
+          <span class="yr">2026</span>
+          <div>
+            <span class="title">Preprocessor tool for isogeometric analysis of multi-patch geometries</span>
+            <span class="authors">Suvro Mukherjee, <strong>Sumit Kumar Das</strong>, Sachin Singh Gautam</span>
+            <span class="venue">In S. Gupta, P. Srivastava, J. Ramkumar (eds.), <em>Recent Advances in Production Engineering</em>, Select Proceedings of FLAME 2024, Lecture Notes in Mechanical Engineering, pp. 383–391, Springer, Singapore</span>
+            <span class="acts"><a href="https://doi.org/10.1007/978-981-96-9521-8_31">doi:10.1007/978-981-96-9521-8_31</a></span>
+          </div>
+        </li>
+        <li data-type="proc">
+          <span class="yr">2026</span>
+          <div>
+            <span class="title">Implementation of pressure loads on cantilever beam in finite element method</span>
+            <span class="authors">Dantam Srinivasulu, <strong>Sumit Kumar Das</strong>, Sachin Singh Gautam</span>
+            <span class="venue">In A. K. Shukla, D. G. Thakur, A. Arabkoohsar (eds.), <em>Recent Advances in Mechanical Engineering</em>, Select Proceedings of FLAME 2024, Lecture Notes in Mechanical Engineering, pp. 505–511, Springer, Singapore</span>
+            <span class="acts"><a href="https://doi.org/10.1007/978-981-96-7480-0_40">doi:10.1007/978-981-96-7480-0_40</a></span>
+          </div>
+        </li>
+        <li data-type="proc">
+          <span class="yr">2022</span>
+          <div>
+            <span class="title">Evaluating the performance of enriched finite elements for Hertzian contact problem</span>
+            <span class="authors">Debjyoti Baksi, <strong>Sumit Kumar Das</strong>, Vishal Agrawal, Sachin Singh Gautam</span>
+            <span class="venue"><em>Materials Today: Proceedings</em> 66(4), 2138–2143</span>
+            <span class="acts"><a href="https://doi.org/10.1016/j.matpr.2022.05.562">doi:10.1016/j.matpr.2022.05.562</a></span>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================= TALKS ======================= -->
+<section id="talks">
+  <h2>Talks</h2>
+  <div class="col wide">
+    <p class="muted small">Presenting author underlined.</p>
+    <ol class="pubs">
+      <li>
+        <span class="yr">2025</span>
+        <div>
+          <span class="title">Application of varying-order NURBS discretization to 2D self-contact problems</span>
+          <span class="authors"><strong>Sumit Kumar Das</strong>, <u>Sachin Singh Gautam</u></span>
+          <span class="venue">10th International Congress on Computational Mechanics and Simulation (ICCMS), IIT Bhubaneswar, India, December 17–19</span>
+        </div>
+      </li>
+      <li>
+        <span class="yr">2025</span>
+        <div>
+          <span class="title">An adaptive NURBS contact enrichment technique for accurate and efficient IGA contact simulations</span>
+          <span class="authors"><strong>Sumit Kumar Das</strong>, Devraj Singh Gaidu, <u>Sachin Singh Gautam</u></span>
+          <span class="venue">8th International Conference on Computational Contact Mechanics (ICCCM), Munich, Germany, July 2–4</span>
+        </div>
+      </li>
+      <li>
+        <span class="yr">2025</span>
+        <div>
+          <span class="title">A robust and efficient adaptive NURBS contact enrichment technique for frictionless contact problems</span>
+          <span class="authors"><u><strong>Sumit Kumar Das</strong></u>, Sachin Singh Gautam</span>
+          <span class="venue">8th National Finite Element Developers' / FEAST Users' Meet (NAFED), IIT Hyderabad, India, February 1</span>
+        </div>
+      </li>
+      <li>
+        <span class="yr">2024</span>
+        <div>
+          <span class="title">Varying-order NURBS discretization of 3D frictional contact problems</span>
+          <span class="authors"><u><strong>Sumit Kumar Das</strong></u>, Sachin Singh Gautam</span>
+          <span class="venue">26th International Congress of Theoretical and Applied Mechanics (ICTAM), Daegu, Republic of Korea, August 25–30</span>
+        </div>
+      </li>
+      <li>
+        <span class="yr">2024</span>
+        <div>
+          <span class="title">Varying-order NURBS discretization of 3D large deformation frictional contact problems</span>
+          <span class="authors"><u><strong>Sumit Kumar Das</strong></u>, Sachin Singh Gautam</span>
+          <span class="venue">11th Contact Mechanics International Symposium (CMIS), Lyon, France, May 22–24</span>
+        </div>
+      </li>
+    </ol>
+    <details>
+      <summary><span class="closed">Show 8 earlier talks (2021–2023)</span><span class="open">Hide earlier talks</span></summary>
+      <ol class="pubs">
+        <li>
+          <span class="yr">2023</span>
+          <div>
+            <span class="title">Performance of various distance minimization algorithms for isogeometric contact analysis</span>
+            <span class="authors"><u>Dantam Srinivasulu</u>, <strong>Sumit Kumar Das</strong>, Sachin Singh Gautam</span>
+            <span class="venue">6th National Conference on Multidisciplinary Design, Analysis and Optimization (NCMDAO), IIT Guwahati, India, December 6–8</span>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2023</span>
+          <div>
+            <span class="title">Three-dimensional large deformation IGA formulation for contact-impact problems with friction</span>
+            <span class="authors"><u><strong>Sumit Kumar Das</strong></u>, Vishal Agrawal, Sachin Singh Gautam</span>
+            <span class="venue">7th National Finite Element Developers' / FEAST Users' Meet (NAFED), IIT Delhi, India, April 30</span>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2022</span>
+          <div>
+            <span class="title">Performance study of VO-based NURBS discretization in isogeometric analysis of contact problems <span class="badge award">Best Paper Award</span></span>
+            <span class="authors">Vishal Agrawal, <u><strong>Sumit Kumar Das</strong></u>, Sachin Singh Gautam</span>
+            <span class="venue">8th Asian Conference on Mechanics of Functional Materials and Structures (ACMFMS), IIT Guwahati, India, December 11–14</span>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2022</span>
+          <div>
+            <span class="title">Effects of the varying-order based NURBS discretization strategies on the solution of two-body large deformation contact problems</span>
+            <span class="authors"><u><strong>Sumit Kumar Das</strong></u>, Vishal Agrawal, Sachin Singh Gautam</span>
+            <span class="venue">8th International Congress on Computational Mechanics and Simulation (ICCMS), IIT Indore, India, December 9–11</span>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2022</span>
+          <div>
+            <span class="title">A comparison of different isogeometric refinement strategies for the solution of 2D Hertzian contact problem</span>
+            <span class="authors"><u><strong>Sumit Kumar Das</strong></u>, Vishal Agrawal, Sachin Singh Gautam</span>
+            <span class="venue">15th World Congress on Computational Mechanics (WCCM) and 8th Asian Pacific Congress on Computational Mechanics (APCOM), Yokohama, Japan (online), July 31 – August 5</span>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2022</span>
+          <div>
+            <span class="title">Comparative study of composite time integration schemes for contact impact problems</span>
+            <span class="authors">Vishal Bhardwaj, <u><strong>Sumit Kumar Das</strong></u>, Vishal Agrawal, Sachin Singh Gautam</span>
+            <span class="venue">International Conference on Recent Advances in Engineering Materials (ICRAEM), Alva's Institute of Engineering &amp; Technology, India (online), March 3–5</span>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2022</span>
+          <div>
+            <span class="title">Treatment of large deformation contact problems of deformable bodies using NURBS-based IGA technique</span>
+            <span class="authors">Vishal Agrawal, <strong>Sumit Kumar Das</strong>, <u>Sachin Singh Gautam</u></span>
+            <span class="venue">6th National Finite Element Developers' / FEAST Users' Meet (NAFED), VSSC, India (online), February 4–5</span>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2021</span>
+          <div>
+            <span class="title">A comparative assessment of three different refinement strategies in NURBS-based isogeometric analysis</span>
+            <span class="authors"><u><strong>Sumit Kumar Das</strong></u>, Vishal Agrawal, Sachin Singh Gautam</span>
+            <span class="venue">66th Congress of the Indian Society for Technical and Applied Mechanics (ISTAM), VIT-AP University, India (online), December 3–5</span>
+          </div>
+        </li>
+      </ol>
+    </details>
+
+  </div>
+</section>
+
+<!-- ======================= EDUCATION ======================= -->
+<section id="education">
+  <h2>Education</h2>
+  <div class="col wide">
+    <!-- This line appears automatically when cv.pdf is in the repository. -->
+    <p class="cv-download" hidden>A full CV is available as a <a href="cv.pdf">PDF</a>.</p>
+    <ul class="rows">
+      <li>
+        <span class="when">Jan 2020 – Aug 2026</span>
+        <div>
+          <strong>Doctor of Philosophy, Mechanical Engineering</strong>
+          <p><a href="https://www.iitg.ac.in/">Indian Institute of Technology Guwahati</a>, Assam, India</p>
+          <p class="muted">CGPA (coursework): 8.33/10<br>Thesis: <a href="https://gyan.iitg.ac.in/handle/123456789/3610"><em>Robust and Efficient NURBS Enrichment Strategies for Large Deformation Contact Problems</em></a><br>Advisor: <a href="https://iitg.ac.in/ssg">Prof. Sachin Singh Gautam</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Jul 2015 – May 2019</span>
+        <div>
+          <strong>Bachelor of Technology, Mechanical Engineering</strong>
+          <p><a href="https://www.bitsindri.ac.in/">Birsa Institute of Technology Sindri</a>, Jharkhand, India</p>
+          <p class="muted">CGPA: 8.38/10<br>Project: Mechanical Conveying System Using Geneva Mechanism</p>
+        </div>
+      </li>
+    </ul>
+
+    
+  </div>
+</section>
+
+<!-- ======================= EXPERIENCE ======================= -->
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="col wide">
+    <h3 style="margin-top:0">Academic Appointments</h3>
+    <ul class="rows">
+      <li>
+        <span class="when">Oct 2026 – present</span>
+        <div>
+          <strong>InnoCORE Postdoctoral Researcher</strong>
+          <p>Department of Mechanical Engineering, <a href="https://www.kaist.ac.kr/">Korea Advanced Institute of Science and Technology (KAIST)</a>, Daejeon, Republic of Korea</p>
+          <p class="muted"><a href="https://cmb.kaist.ac.kr/">Computational Mechanics and Biomechanics Laboratory</a> | <a href="https://poseidon-kaist.co.kr/">POSEIDON Center</a><br>Supervisor: <a href="https://cmb.kaist.ac.kr/pi/">Prof. Hyun Jin Kim</a><br>Research Area: Computational Biomechanics and Multiscale Modeling</p>
+        </div>
+      </li>
+    </ul>
+
+    
+
+    <h3 id="projects">Research Projects</h3>
+    <ul class="rows">
+      <li>
+        <span class="when">Jun 2023 – Jan 2026</span>
+        <div>
+          <strong>Core Research Grant (CRG)</strong>
+          <p class="muted">Ph.D. Researcher, IIT Guwahati<br>Funding Agency: SERB | Principal Investigator: Prof. S. S. Gautam</p>
+          <ul>
+            <li>Contributed to the preparation of the successful project proposal.</li>
+            <li>Developed an adaptive NURBS contact enrichment technique for robust and efficient simulation of large deformation contact problems.</li>
+            <li>Investigated NURBS-based enrichment strategies for frictional and frictionless contact problems.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <span class="when">Jun 2021 – Nov 2023</span>
+        <div>
+          <strong>IMPRINT IIC Project</strong>
+          <p class="muted">Ph.D. Researcher, IIT Guwahati<br>Funding Agencies: SERB, DST and VSSC, ISRO | Principal Investigator: Prof. S. S. Gautam</p>
+          <ul>
+            <li>Developed a varying-order NURBS discretization strategy for computationally efficient three-dimensional large deformation frictional contact analysis.</li>
+            <li>Contributed to the development and validation of contact algorithms for ISRO's indigenous <a href="https://feast.vssc.gov.in/">FEAST</a> finite element software.</li>
+            <li>Collaborated on computational implementation, code validation, and project report preparation.</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+
+    
+
+    <h3>Industry Experience</h3>
+    <ul class="rows">
+      <li><span class="when">Jun – Dec 2019</span><div><strong>Graduate Engineer Trainee</strong> (full-time), Camfil India Pvt. Ltd.</div></li>
+      <li><span class="when">Jun – Jul 2018</span><div><strong>Summer Intern</strong>, Tata Steel Ltd.</div></li>
+      <li><span class="when">Jun 2017</span><div><strong>Vocational Trainee</strong>, Nuvoco Vistas Corp. Ltd. (formerly Lafarge India Ltd.)</div></li>
+    </ul>
+
+    
+  </div>
+</section>
+
+<!-- ======================= TEACHING ======================= -->
+<section id="teaching">
+  <h2>Teaching and Academic Assistance</h2>
+  <div class="col wide">
+    <ul class="rows">
+      <li><span class="when">Jan 2020 – Dec 2024</span><div>Graduate Teaching Assistant for undergraduate and postgraduate courses, IIT Guwahati</div></li>
+      <li><span class="when">Jul 2021 – Oct 2024</span><div>NPTEL Teaching Assistant, Computational Continuum Mechanics</div></li>
+      <li><span class="when">Jul 2024</span><div>Conducted introductory MATLAB sessions for postgraduate students</div></li>
+      <li><span class="when">Nov 2022 – Feb 2023</span><div>Coordinated and demonstrated CNC laboratory sessions for undergraduates and conducted quizzes</div></li>
+      <li><span class="when">Feb 2021, Jan 2022</span><div>Organized and conducted introductory LaTeX sessions for postgraduate students</div></li>
+      <li><span class="when">Jun 2021</span><div>Assisted in conducting final viva voce examinations for undergraduate Engineering Mechanics students</div></li>
+    </ul>
+
+    
+  </div>
+</section>
+
+<!-- ======================= HONORS AND AWARDS ======================= -->
+<section id="honors">
+  <h2>Honors and Awards</h2>
+  <div class="col wide">
+    <ul class="rows">
+      <li><span class="when">2024</span><div><strong>International Travel Support</strong> from SERB for participation in CMIS 2024, Lyon, France</div></li>
+      <li><span class="when">2024</span><div><strong>Student Support Grant</strong> for participation in ICTAM 2024, Daegu, Republic of Korea</div></li>
+      <li><span class="when">2022</span><div><strong>Best Paper Award</strong>, ACMFMS 2022, IIT Guwahati, India</div></li>
+      <li><span class="when">2019</span><div><strong>Third Rank</strong>, Department of Mechanical Engineering, BIT Sindri</div></li>
+      <li><span class="when">2016</span><div><strong>Jaswant Dalip Chadda Scholarship</strong>, BIT Sindri Alumni Association</div></li>
+    </ul>
+
+    
+  </div>
+</section>
+
+<!-- ======================= SERVICE AND ACTIVITIES ======================= -->
+<section id="service">
+  <h2>Service and Activities</h2>
+  <div class="col wide">
+    <h3 style="margin-top:0">Professional Service and Memberships</h3>
+    <ul class="rows">
+      <li><span class="when">Sep 2026</span><div>Peer Reviewer, <em>Engineering with Computers</em> (Springer Nature)</div></li>
+      <li><span class="when">Nov 2026 – present</span><div>Regular Member, Korean Society of Mechanical Engineers (KSME)</div></li>
+      <li><span class="when">Dec 2021 – present</span><div>Student Member, Indian Society for Applied Mechanics (ISAM)</div></li>
+    </ul>
+
+    
+
+    <h3>Leadership and Extracurricular Activities</h3>
+    <ul class="rows">
+      <li><span class="when">May 2023 – Jun 2024</span><div>Chief Executive, Research Scholar Forum – Mechanical Engineering, IIT Guwahati</div></li>
+      <li><span class="when">May 2022 – Dec 2023</span><div>Organizing Committee Member for NERC 2022, ACMFMS 2022, RIC 2023, and NCMDAO 2023</div></li>
+      <li><span class="when">Jun 2018 – May 2019</span><div>Student Mentor and Hostel Prefect, BIT Sindri</div></li>
+    </ul>
+    <ul class="rows" style="margin-top: 1.25rem;">
+      <li><span class="when">Feb 2025</span><div>Gold Medal (Powerlifting, U59) and Bronze Medal (Weightlifting, U67), Annual Sports Meet, IIT Guwahati</div></li>
+      <li><span class="when">Feb 2024</span><div>Bronze Medal (Powerlifting, U59), Annual Sports Meet, IIT Guwahati</div></li>
+    </ul>
+
+    
+  </div>
+</section>
+
+<!-- ======================= SKILLS ======================= -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="col wide">
+    <dl class="skills">
+      <dt>Computational Methods</dt><dd>Nonlinear Finite Element Methods, Isogeometric Analysis, NURBS-based Modeling, Computational Contact Mechanics, Numerical Algorithm Development</dd>
+      <dt>Programming</dt><dd>MATLAB, C/C++</dd>
+      <dt>Simulation and CAD</dt><dd>ABAQUS, Rhinoceros 3D, CATIA, SolidWorks, AutoCAD, Siemens NX</dd>
+      <dt>Visualization and Graphics</dt><dd>ParaView, Inkscape, CorelDRAW</dd>
+      <dt>Research Tools</dt><dd>LaTeX, Linux</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ======================= GALLERY ======================= -->
+<!-- Photos: each event below has its own slideshow.
+     Upload photos to images/gallery/ named after the event and numbered from 1,
+     for example ictam2024-1.jpg, ictam2024-2.jpg, ictam2024-3.jpg, ictam2024-4.jpg.
+     Photos that are not uploaded are skipped, and an event with no photos is not shown.
+     For more than 4 photos, copy an <img ...> line and change the number.
+     Keep each photo under about 400 KB so the page stays fast. -->
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="col wide">
+    <div class="gallery">
+      <figure class="show" hidden>
+        <div class="frame slides" role="group" aria-roledescription="slideshow" aria-label="KSME Annual Meeting 2026 photos">
+          <img data-src="images/gallery/ksme2026-1.jpg" alt="KSME Annual Meeting 2026, photo 1">
+          <img data-src="images/gallery/ksme2026-2.jpg" alt="KSME Annual Meeting 2026, photo 2">
+          <img data-src="images/gallery/ksme2026-3.jpg" alt="KSME Annual Meeting 2026, photo 3">
+          <img data-src="images/gallery/ksme2026-4.jpg" alt="KSME Annual Meeting 2026, photo 4">
+        </div>
+        <figcaption>KSME Annual Meeting 2026<span>Jeju, Republic of Korea, November 2026</span></figcaption>
+      </figure>
+      <figure class="show" hidden>
+        <div class="frame slides" role="group" aria-roledescription="slideshow" aria-label="InnoCORE POSEIDON Center Workshop 2026 photos">
+          <img data-src="images/gallery/poseidon2026-1.jpg" alt="InnoCORE POSEIDON Center Workshop 2026, photo 1">
+          <img data-src="images/gallery/poseidon2026-2.jpg" alt="InnoCORE POSEIDON Center Workshop 2026, photo 2">
+          <img data-src="images/gallery/poseidon2026-3.jpg" alt="InnoCORE POSEIDON Center Workshop 2026, photo 3">
+          <img data-src="images/gallery/poseidon2026-4.jpg" alt="InnoCORE POSEIDON Center Workshop 2026, photo 4">
+        </div>
+        <figcaption>InnoCORE POSEIDON Center Workshop<span>KAIST, Daejeon, October 2026</span></figcaption>
+      </figure>
+      <figure>
+        <a class="frame" href="https://www.youtube.com/watch?v=8xNIjllJnQE" aria-label="Watch the ICTAM 2024 video on YouTube">
+          <img src="https://i.ytimg.com/vi/8xNIjllJnQE/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        </a>
+        <figcaption>ICTAM 2024, Daegu, Republic of Korea<span>Video courtesy of the ICTAM 2024 team</span></figcaption>
+      </figure>
+      <figure class="show" hidden>
+        <div class="frame slides" role="group" aria-roledescription="slideshow" aria-label="ICTAM 2024 photos">
+          <img data-src="images/gallery/ictam2024-1.jpg" alt="ICTAM 2024, photo 1">
+          <img data-src="images/gallery/ictam2024-2.jpg" alt="ICTAM 2024, photo 2">
+          <img data-src="images/gallery/ictam2024-3.jpg" alt="ICTAM 2024, photo 3">
+          <img data-src="images/gallery/ictam2024-4.jpg" alt="ICTAM 2024, photo 4">
+        </div>
+        <figcaption>International Congress of Theoretical and Applied Mechanics (ICTAM)<span>Daegu, Republic of Korea, August 2024</span></figcaption>
+      </figure>
+      <figure class="show" hidden>
+        <div class="frame slides" role="group" aria-roledescription="slideshow" aria-label="CMIS 2024 photos">
+          <img data-src="images/gallery/cmis2024-1.jpg" alt="CMIS 2024, photo 1">
+          <img data-src="images/gallery/cmis2024-2.jpg" alt="CMIS 2024, photo 2">
+          <img data-src="images/gallery/cmis2024-3.jpg" alt="CMIS 2024, photo 3">
+          <img data-src="images/gallery/cmis2024-4.jpg" alt="CMIS 2024, photo 4">
+        </div>
+        <figcaption>Contact Mechanics International Symposium (CMIS)<span>Lyon, France, May 2024</span></figcaption>
+      </figure>
+      <figure class="show" hidden>
+        <div class="frame slides" role="group" aria-roledescription="slideshow" aria-label="NCMDAO 2023 photos">
+          <img data-src="images/gallery/ncmdao2023-1.jpg" alt="NCMDAO 2023, photo 1">
+          <img data-src="images/gallery/ncmdao2023-2.jpg" alt="NCMDAO 2023, photo 2">
+          <img data-src="images/gallery/ncmdao2023-3.jpg" alt="NCMDAO 2023, photo 3">
+          <img data-src="images/gallery/ncmdao2023-4.jpg" alt="NCMDAO 2023, photo 4">
+        </div>
+        <figcaption>National Conference on Multidisciplinary Design, Analysis and Optimization (NCMDAO)<span>Guwahati, India, December 2023</span></figcaption>
+      </figure>
+      <figure class="show" hidden>
+        <div class="frame slides" role="group" aria-roledescription="slideshow" aria-label="NAFED 2023 photos">
+          <img data-src="images/gallery/nafed2023-1.jpg" alt="NAFED 2023, photo 1">
+          <img data-src="images/gallery/nafed2023-2.jpg" alt="NAFED 2023, photo 2">
+          <img data-src="images/gallery/nafed2023-3.jpg" alt="NAFED 2023, photo 3">
+          <img data-src="images/gallery/nafed2023-4.jpg" alt="NAFED 2023, photo 4">
+        </div>
+        <figcaption>7th National Finite Element Developers’ / FEAST Users’ Meet (NAFED)<span>Delhi, India, April 2023</span></figcaption>
+      </figure>
+      <figure class="show" hidden>
+        <div class="frame slides" role="group" aria-roledescription="slideshow" aria-label="ICCMS 2022 photos">
+          <img data-src="images/gallery/iccms2022-1.jpg" alt="ICCMS 2022, photo 1">
+          <img data-src="images/gallery/iccms2022-2.jpg" alt="ICCMS 2022, photo 2">
+          <img data-src="images/gallery/iccms2022-3.jpg" alt="ICCMS 2022, photo 3">
+          <img data-src="images/gallery/iccms2022-4.jpg" alt="ICCMS 2022, photo 4">
+        </div>
+        <figcaption>International Congress on Computational Mechanics and Simulation (ICCMS)<span>Indore, India, December 2022</span></figcaption>
+      </figure>
+      <figure class="show" hidden>
+        <div class="frame slides" role="group" aria-roledescription="slideshow" aria-label="ACMFMS 2022 photos">
+          <img data-src="images/gallery/acmfms2022-1.jpg" alt="ACMFMS 2022, photo 1">
+          <img data-src="images/gallery/acmfms2022-2.jpg" alt="ACMFMS 2022, photo 2">
+          <img data-src="images/gallery/acmfms2022-3.jpg" alt="ACMFMS 2022, photo 3">
+          <img data-src="images/gallery/acmfms2022-4.jpg" alt="ACMFMS 2022, photo 4">
+        </div>
+        <figcaption>Asian Conference on Mechanics of Functional Materials and Structures (ACMFMS)<span>Guwahati, India, December 2022</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CONTACT ======================= -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="col wide">
+    <div class="contact-grid">
+      <div>
+        <h3>Email</h3>
+        <p><a href="mailto:sumitkumardas@kaist.ac.kr">sumitkumardas@kaist.ac.kr</a></p>
+        <h3>Address</h3>
+        <p class="muted">Computational Mechanics and Biomechanics Laboratory, Department of Mechanical Engineering, KAIST, 291 Daehak-ro, Yuseong-gu, Daejeon 34141, Republic of Korea</p>
+      </div>
+      <div>
+        <h3>Profiles</h3>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=N7bO5sUAAAAJ">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0002-7248-2892">ORCID</a></li>
+          <li><a href="https://www.researchgate.net/profile/Sumit-Das-15">ResearchGate</a></li>
+          <li><a href="https://www.linkedin.com/in/sumit-kumar-das/">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <span>© 2026 Sumit Kumar Das</span>
+    <span>Last updated December 2026</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* ---------- Light / dark theme ---------- */
+  var themeBtn = document.getElementById('theme-btn');
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', next === 'dark' ? '#121A26' : '#F5F7FA');
+  });
+
+  /* ---------- Mobile menu ---------- */
+  var nav = document.getElementById('nav');
+  var menuBtn = document.getElementById('menu-btn');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  /* ---------- Highlight the section in view ---------- */
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && byId[en.target.id]) {
+          links.forEach(function (a) { a.classList.remove('current'); a.removeAttribute('aria-current'); });
+          byId[en.target.id].classList.add('current');
+          byId[en.target.id].setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    document.querySelectorAll('main > section').forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---------- Show the CV button only if cv.pdf exists ---------- */
+  if (location.protocol.indexOf('http') === 0 && window.fetch) {
+    fetch('cv.pdf', { method: 'HEAD' }).then(function (r) {
+      if (r.ok) {
+        document.getElementById('cv-link').hidden = false;
+        document.querySelectorAll('.cv-download').forEach(function (el) { el.hidden = false; });
+      }
+    }).catch(function () {});
+  }
+
+  /* ---------- Publication filters ---------- */
+  var buttons = document.querySelectorAll('.filters button');
+  var items = document.querySelectorAll('#publications .pubs > li');
+  var groups = document.querySelectorAll('#publications .pub-group');
+  var count = document.getElementById('pub-count');
+  function applyFilter(f) {
+    var shown = 0;
+    items.forEach(function (li) {
+      var ok = f === 'all' || li.dataset.type === f ||
+               (f === 'first' && li.dataset.first === '1') ||
+               (f === 'featured' && li.dataset.featured === '1');
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    groups.forEach(function (g) { g.hidden = !g.querySelector('.pubs > li:not([hidden])'); });
+    count.textContent = shown + (shown === 1 ? ' publication' : ' publications');
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === f)); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { applyFilter(b.dataset.filter); }); });
+  applyFilter('all');
+  /* If a link points to a paper hidden by a filter, show all papers first */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#pub-"]');
+    if (a) applyFilter('all');
+  });
+
+
+  /* ---------- Gallery slideshows ---------- */
+  (function () {
+    var shows = Array.prototype.slice.call(document.querySelectorAll('.gallery .show'));
+    if (!shows.length) return;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var arrow = function (d) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+        (d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+    };
+
+    function setup(fig, order) {
+      var box = fig.querySelector('.slides');
+      var imgs = Array.prototype.slice.call(box.querySelectorAll('img'));
+      var pending = imgs.length, idx = 0, timer = null, paused = false, visible = false, built = false;
+
+      function slides() { return Array.prototype.slice.call(box.querySelectorAll('img')); }
+      function show(n) {
+        var list = slides(); if (!list.length) return;
+        idx = (n + list.length) % list.length;
+        list.forEach(function (im, k) { im.classList.toggle('on', k === idx); });
+        var dots = box.querySelectorAll('.dots button');
+        Array.prototype.forEach.call(dots, function (d, k) { d.setAttribute('aria-current', String(k === idx)); });
+      }
+      function build() {
+        var list = slides();
+        box.querySelectorAll('.nav, .dots').forEach(function (el) { el.remove(); });
+        if (!list.length) { fig.remove(); return; }
+        fig.hidden = false;
+        if (list.length > 1) {
+          ['prev', 'next'].forEach(function (cls) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'nav ' + cls;
+            b.setAttribute('aria-label', cls === 'prev' ? 'Previous photo' : 'Next photo');
+            b.innerHTML = arrow(cls === 'prev' ? -1 : 1);
+            b.addEventListener('click', function () { show(idx + (cls === 'prev' ? -1 : 1)); restart(); });
+            box.appendChild(b);
+          });
+          var dots = document.createElement('div'); dots.className = 'dots';
+          list.forEach(function (im, k) {
+            var d = document.createElement('button'); d.type = 'button';
+            d.setAttribute('aria-label', 'Show photo ' + (k + 1) + ' of ' + list.length);
+            d.addEventListener('click', function () { show(k); restart(); });
+            dots.appendChild(d);
+          });
+          box.appendChild(dots);
+        }
+        show(Math.min(idx, list.length - 1));
+        built = true; restart();
+      }
+      function tick() { if (!paused && visible && !document.hidden) show(idx + 1); }
+      function restart() {
+        clearInterval(timer); timer = null;
+        if (still || !built || slides().length < 2) return;
+        /* Each slideshow starts at a different moment so they do not all change together */
+        setTimeout(function () { clearInterval(timer); timer = setInterval(tick, 4500); }, (order % 4) * 900);
+      }
+      /* Build the controls once every photo has either loaded or been skipped */
+      function settle() { pending--; if (pending === 0) build(); }
+
+      imgs.forEach(function (im) {
+        im.addEventListener('load', settle);
+        im.addEventListener('error', function () { im.remove(); settle(); });
+        im.src = im.getAttribute('data-src');
+      });
+      box.addEventListener('mouseenter', function () { paused = true; });
+      box.addEventListener('mouseleave', function () { paused = false; });
+      box.addEventListener('focusin', function () { paused = true; });
+      box.addEventListener('focusout', function () { paused = false; });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(box);
+      } else { visible = true; }
+    }
+
+    /* Load the photos only when the visitor scrolls near the Gallery */
+    var started = false;
+    function start() { if (started) return; started = true; shows.forEach(setup); }
+    var gal = document.getElementById('gallery');
+    if ('IntersectionObserver' in window && gal) {
+      var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { start(); io2.disconnect(); } }, { rootMargin: '600px 0px' });
+      io2.observe(gal);
+    } else { start(); }
+  })();
+
+  /* ---------- Interactive NURBS curve ---------- */
+  var svg = document.getElementById('nurbs');
+  if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 600, H = 400;
+  var body = { x: 300, y: 405, r: 150 };
+  var START = [[40, 210, 1], [120, 70, 1], [210, 170, 1], [300, 120, 1.6], [390, 170, 1], [480, 70, 1], [560, 210, 1]];
+  var P = START.map(function (c) { return c.slice(); });
+  var p = 3, n = P.length, U = [], i;
+  for (i = 0; i <= p; i++) U.push(0);
+  for (i = 1; i < n - p; i++) U.push(i / (n - p));
+  for (i = 0; i <= p; i++) U.push(1);
+
+  function basis(i, k, u) {
+    if (k === 0) {
+      if (u === 1) return (U[i] < 1 && U[i + 1] === 1) ? 1 : 0;
+      return (U[i] <= u && u < U[i + 1]) ? 1 : 0;
+    }
+    var a = 0, b = 0, d1 = U[i + k] - U[i], d2 = U[i + k + 1] - U[i + 1];
+    if (d1) a = (u - U[i]) / d1 * basis(i, k - 1, u);
+    if (d2) b = (U[i + k + 1] - u) / d2 * basis(i + 1, k - 1, u);
+    return a + b;
+  }
+  function point(u) {
+    var x = 0, y = 0, w = 0;
+    for (var j = 0; j < n; j++) {
+      var N = basis(j, p, u) * P[j][2];
+      x += N * P[j][0]; y += N * P[j][1]; w += N;
+    }
+    return [x / w, y / w];
+  }
+
+  var grid = document.getElementById('grid'), x, y, l;
+  for (x = 40; x < W; x += 40) { l = document.createElementNS(NS, 'line'); l.setAttribute('x1', x); l.setAttribute('x2', x); l.setAttribute('y1', 0); l.setAttribute('y2', H); grid.appendChild(l); }
+  for (y = 40; y < H; y += 40) { l = document.createElementNS(NS, 'line'); l.setAttribute('y1', y); l.setAttribute('y2', y); l.setAttribute('x1', 0); l.setAttribute('x2', W); grid.appendChild(l); }
+
+  var poly = document.getElementById('poly'), curve = document.getElementById('curve');
+  var pen = document.getElementById('pen'), out = document.getElementById('gap'), g = document.getElementById('cps');
+
+  var handles = P.map(function (c, k) {
+    var h = document.createElementNS(NS, 'circle');
+    h.setAttribute('class', 'cp'); h.setAttribute('r', 9); h.setAttribute('tabindex', '0');
+    h.setAttribute('role', 'slider'); h.setAttribute('aria-label', 'Control point ' + (k + 1));
+    g.appendChild(h);
+    return h;
+  });
+
+  function draw() {
+    poly.setAttribute('points', P.map(function (c) { return c[0] + ',' + c[1]; }).join(' '));
+    var d = '', dp = '', inside = false, minGap = Infinity, S = 240;
+    for (var s = 0; s <= S; s++) {
+      var q = point(s / S), px = q[0].toFixed(1), py = q[1].toFixed(1);
+      d += (s ? 'L' : 'M') + px + ' ' + py;
+      var dist = Math.hypot(q[0] - body.x, q[1] - body.y) - body.r;
+      if (dist < minGap) minGap = dist;
+      if (dist < 0) { dp += (inside ? 'L' : 'M') + px + ' ' + py; inside = true; } else inside = false;
+    }
+    curve.setAttribute('d', d);
+    pen.setAttribute('d', dp);
+    P.forEach(function (c, k) {
+      handles[k].setAttribute('cx', c[0]); handles[k].setAttribute('cy', c[1]);
+      handles[k].setAttribute('aria-valuetext', Math.round(c[0]) + ', ' + Math.round(c[1]));
+    });
+    out.textContent = minGap < 0 ? 'Penetration: ' + (-minGap).toFixed(1) + ' units.' : 'Gap to body: ' + minGap.toFixed(1) + ' units.';
+  }
+
+  function toSvg(e) {
+    var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  var drag = -1;
+  function stopIntro() { curve.classList.remove('intro'); curve.style.strokeDasharray = ''; }
+  handles.forEach(function (h, k) {
+    h.addEventListener('pointerdown', function (e) { stopIntro(); drag = k; h.classList.add('active'); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+    h.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 20 : 5;
+      var m = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+      if (!m) return;
+      e.preventDefault(); stopIntro();
+      P[k][0] = clamp(P[k][0] + m[0], 10, W - 10);
+      P[k][1] = clamp(P[k][1] + m[1], 10, H - 10);
+      draw();
+    });
+  });
+  svg.addEventListener('pointermove', function (e) {
+    if (drag < 0) return;
+    var q = toSvg(e);
+    P[drag][0] = clamp(q.x, 10, W - 10);
+    P[drag][1] = clamp(q.y, 10, H - 10);
+    draw();
+  });
+  function end() { if (drag >= 0) handles[drag].classList.remove('active'); drag = -1; }
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', end);
+  document.getElementById('reset').addEventListener('click', function () {
+    P = START.map(function (c) { return c.slice(); });
+    draw();
+  });
+
+  draw();
+  /* One-time drawing animation of the curve on page load */
+  var len = curve.getTotalLength();
+  curve.style.setProperty('--len', len);
+  curve.style.strokeDasharray = len;
+  curve.addEventListener('animationend', stopIntro);
+})();
+</script>
+</body>
+</html>

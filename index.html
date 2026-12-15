@@ -1455,7 +1455,7 @@
       handles[k].setAttribute('aria-valuetext', Math.round(c[0]) + ', ' + Math.round(c[1]));
     });
     var contact = min.g < 0;
-    chip.textContent = contact ? 'Contact: Penetration ' + (-min.g).toFixed(1) : 'Gap gₙ = ' + min.g.toFixed(1);
+    chip.textContent = contact ? 'Contact: penetration ' + (-min.g).toFixed(1) : 'Gap gₙ = ' + min.g.toFixed(1);
     chip.parentNode.classList.toggle('contact', contact);
     chipBg.setAttribute('width', Math.ceil(chip.getComputedTextLength() + 24));
     out.textContent = contact ? 'Penetration: ' + (-min.g).toFixed(1) + ' units.' : 'Gap to body: ' + min.g.toFixed(1) + ' units.';

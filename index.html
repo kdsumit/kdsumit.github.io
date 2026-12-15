@@ -454,7 +454,7 @@
       </defs>
       <g class="grid" id="grid"></g>
       <circle class="body" id="body" cx="300" cy="385" r="130"/>
-      <text class="tag" id="body-tag" x="300" y="372" text-anchor="middle">rigid body</text>
+      <text class="tag" id="body-tag" x="300" y="372" text-anchor="middle">Rigid Body</text>
       <g class="gaps" id="gaps"></g>
       <polyline class="poly" id="poly"/>
       <path class="pen" id="pen"/>
@@ -1455,7 +1455,7 @@
       handles[k].setAttribute('aria-valuetext', Math.round(c[0]) + ', ' + Math.round(c[1]));
     });
     var contact = min.g < 0;
-    chip.textContent = contact ? 'Contact: penetration ' + (-min.g).toFixed(1) : 'Gap gₙ = ' + min.g.toFixed(1);
+    chip.textContent = contact ? 'Contact: Penetration ' + (-min.g).toFixed(1) : 'Gap gₙ = ' + min.g.toFixed(1);
     chip.parentNode.classList.toggle('contact', contact);
     chipBg.setAttribute('width', Math.ceil(chip.getComputedTextLength() + 24));
     out.textContent = contact ? 'Penetration: ' + (-min.g).toFixed(1) + ' units.' : 'Gap to body: ' + min.g.toFixed(1) + ' units.';

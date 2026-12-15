@@ -362,7 +362,7 @@
   }
   .slides .dots button[aria-current="true"] { background: #fff; }
   /* Discourage saving gallery photos: no dragging, selecting or long-press menu */
-  .slides img, .portrait img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .slides img, .portrait img, .figs.neurovascular img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
   blockquote { margin: 1.5rem 0 0; padding: 0 0 0 1.1rem; border-left: 3px solid var(--rule); font-style: italic; color: var(--muted); }
   blockquote cite { display: block; font-style: normal; font-family: var(--cond); font-size: .95rem; margin-top: .3rem; }
@@ -1378,7 +1378,7 @@
   /* ---------- Discourage saving gallery photos ---------- */
   ['contextmenu', 'dragstart'].forEach(function (type) {
     document.addEventListener(type, function (e) {
-      if (e.target.closest && e.target.closest('.slides, .portrait, .figs video')) e.preventDefault();
+      if (e.target.closest && e.target.closest('.slides, .portrait, .figs video, .figs.neurovascular img')) e.preventDefault();
     });
   });
   /* ---------- Research animations: play only while on screen ---------- */

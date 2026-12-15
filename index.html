@@ -566,15 +566,15 @@
       <div>
         <p class="kicker">Ph.D. Research, IIT Guwahati</p>
         <h3>Isogeometric Analysis of Large Deformation Contact</h3>
-        <p>Contact happens between two bodies, between two parts of the same body (self-contact), or across many bodies at once. Simulating it means finding where surfaces touch and stopping them from passing through each other, often with friction and large deformation. That is hard to solve analytically, so numerical methods such as the finite element method are used.</p>
-        <p>Standard finite elements approximate the geometry, which introduces error right at the contact surface. Isogeometric analysis, introduced by Hughes and co-workers in 2005, uses the same NURBS functions as CAD to describe both the exact geometry and the solution. My Ph.D. research made isogeometric contact cheaper and more reliable:</p>
+        <p>Many engineering problems involve parts that press and slide against each other, or a flexible part that folds and touches itself. Simulating this contact is one of the hardest problems in computational mechanics: where the surfaces touch is not known in advance, it changes as the parts move and deform, and the equations become strongly nonlinear.</p>
+        <p>Isogeometric analysis (IGA) describes a part with the same smooth mathematical curves, called NURBS, that CAD software uses to draw it. The simulation therefore works with the exact shape instead of an approximation, which gives smoother contact surfaces and more accurate contact forces. The difficulty is cost: making the whole model finer just to capture a small contact zone wastes a great deal of computation.</p>
+        <p>My Ph.D. research developed ways to concentrate accuracy where contact actually happens:</p>
         <ul>
-          <li>an adaptive NURBS contact enrichment technique that adds resolution only where contact happens (<a href="#pub-cmame2025">CMAME 2025</a>);</li>
-          <li>a varying-order NURBS discretization for 3D large deformation frictional contact (<a href="#pub-imeche2026">IMechE Part C 2026</a>);</li>
-          <li>a robust adaptive framework for large deformation self-contact (<a href="#pub-ijnme2026">IJNME 2026</a>);</li>
-          <li>a detailed isogeometric study of frictional Hertz contact (<a href="#pub-tribo2024">Tribology International 2024</a>) and a systematic review of isogeometric contact analysis (<a href="#pub-acme2024">ACME 2024</a>);</li>
-          <li>contact algorithms and validation for ISRO's <a href="https://feast.vssc.gov.in/">FEAST</a> finite element software, within two funded <a href="#projects">research projects</a>.</li>
+          <li><strong>Varying-order NURBS for 3D frictional contact.</strong> The order of approximation is raised only along the contact surface, while the rest of the body keeps a lower order. I extended this technique to 3D frictional contact with large deformation and sliding, where it gives smoother and more accurate contact forces at little extra cost (<a href="#pub-imeche2026">IMechE Part C 2026</a>).</li>
+          <li><strong>Adaptive contact enrichment.</strong> Instead of enriching the whole contact surface evenly, the control points are concentrated where contact is taking place and move with the contact zone as it evolves. With the same number of unknowns, this reduces oscillations in the contact forces, in many cases by more than 90% (<a href="#pub-cmame2025">CMAME 2025</a>).</li>
+          <li><strong>Self-contact.</strong> The framework was extended to bodies that fold onto themselves, such as a strip bending back on itself or a ring being pinched, in both 2D and 3D (<a href="#pub-ijnme2026">IJNME 2026</a>).</li>
         </ul>
+        <p>Along the way, I compared contact surface refinement strategies (<a href="#pub-jbsmse2024">JBSMSE 2024</a>), studied frictional Hertz contact in detail (<a href="#pub-tribo2024">Tribology International 2024</a>), and wrote a systematic review of isogeometric contact analysis (<a href="#pub-acme2024">ACME 2024</a>). I also contributed to the development and validation of contact algorithms for ISRO's <a href="https://feast.vssc.gov.in/">FEAST</a> finite element software through two funded <a href="#projects">research projects</a>.</p>
         <p class="muted small">Thesis: <a href="https://gyan.iitg.ac.in/handle/123456789/3610"><em>Robust and Efficient NURBS Enrichment Strategies for Large Deformation Contact Problems</em></a>, IIT Guwahati, 2026.</p>
       </div>
       <!-- Optional figures: upload images/research/contact.jpg and images/research/cantilever.jpg -->
@@ -669,7 +669,7 @@
             <span class="acts"><a href="https://doi.org/10.1007/s11831-024-10111-9">doi:10.1007/s11831-024-10111-9</a></span>
           </div>
         </li>
-        <li data-type="journal" data-first="1">
+        <li id="pub-jbsmse2024" data-type="journal" data-first="1">
           <span class="yr">2024</span>
           <div>
             <span class="title">Assessment of various isogeometric contact surface refinement strategies</span>

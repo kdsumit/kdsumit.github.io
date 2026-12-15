@@ -495,7 +495,7 @@
       <div class="portrait"><img src="photo.jpg" alt="Portrait of Sumit Kumar Das" onerror="this.remove()"><span aria-hidden="true">SKD</span></div>
       <div>
         <p>I am an InnoCORE Postdoctoral Researcher in the Department of Mechanical Engineering at KAIST, working with <a href="https://cmb.kaist.ac.kr/pi/">Prof. Hyun Jin Kim</a> in the <a href="https://cmb.kaist.ac.kr/">Computational Mechanics and Biomechanics Laboratory</a> at the <a href="https://poseidon-kaist.co.kr/">POSEIDON Center</a>. My research focuses on multiscale computational modeling of neurovascular coupling and cerebral blood flow regulation.</p>
-        <p>I received my Ph.D. in Mechanical Engineering from IIT Guwahati, advised by <a href="https://iitg.ac.in/ssg">Prof. Sachin Singh Gautam</a>. My thesis developed NURBS enrichment strategies that make isogeometric simulations of large deformation contact, including self-contact, more robust and efficient. I also contributed to the development of contact algorithms for ISRO's <a href="https://feast.vssc.gov.in/">FEAST</a> finite element software.</p>
+        <p>I received my Ph.D. in Mechanical Engineering from IIT Guwahati under the supervision of <a href="https://iitg.ac.in/ssg">Prof. Sachin Singh Gautam</a>. My thesis developed NURBS enrichment strategies that make isogeometric simulations of large deformation contact, including self-contact, more robust and efficient. I also contributed to the development of contact algorithms for ISRO's <a href="https://feast.vssc.gov.in/">FEAST</a> finite element software.</p>
         <p>Before my Ph.D., I completed a B.Tech. in Mechanical Engineering at BIT Sindri and worked as a Graduate Engineer Trainee at Camfil India, after industrial training at Tata Steel and Lafarge India.</p>
         <p class="label">Research Interests</p>
         <ul class="tags">
@@ -556,8 +556,8 @@
       <div>
         <p class="kicker">Current Research, KAIST</p>
         <h3>Multiscale Modeling of Neurovascular Coupling</h3>
-        <p>When a region of the brain becomes active, nearby blood vessels dilate within seconds to deliver more oxygen and glucose. This response, called neurovascular coupling, keeps neurons supplied with energy and is also the signal that functional brain imaging relies on. It spans scales from single neurons to entire vascular networks, which makes it hard to study with experiments alone.</p>
-        <p>My research focuses on multiscale computational modeling of neurovascular coupling and cerebral blood flow regulation: linking models of neuronal activity and energy metabolism with blood flow through the brain's vascular network. The work builds on the CMB Laboratory's blood flow solver, synthetic vascular tree generation and fluid–structure interaction framework.</p>
+        <p>When neurons in a region of the brain become active, local blood flow generally increases to meet their metabolic demand. Neurovascular coupling refers to the mechanisms that link neuronal activity to this vascular response. It involves interactions between neurons, glial cells and blood vessels across different spatial and temporal scales.</p>
+        <p>My current research focuses on developing multiscale computational models to study neurovascular coupling and cerebral blood flow regulation. I am particularly interested in how neuronal activity and local vascular responses influence blood flow and tissue perfusion across cerebral vascular networks.</p>
       </div>
       <!-- Optional figure: upload images/research/neurovascular.jpg -->
       <div class="figs">
@@ -570,7 +570,7 @@
         <p class="kicker">Ph.D. Research, IIT Guwahati</p>
         <h3>Isogeometric Analysis of Large Deformation Contact</h3>
         <p>Many engineering problems involve parts that press and slide against each other, or a flexible part that folds and touches itself. Simulating this contact is one of the hardest problems in computational mechanics: where the surfaces touch is not known in advance, it changes as the parts move and deform, and the equations become strongly nonlinear.</p>
-        <p>Isogeometric analysis (IGA) describes a part with the same smooth mathematical curves, called NURBS, that CAD software uses to draw it. The simulation therefore works with the exact shape instead of an approximation, which gives smoother contact surfaces and more accurate contact forces. The difficulty is cost: making the whole model finer just to capture a small contact zone wastes a great deal of computation.</p>
+        <p>Isogeometric analysis (IGA) uses mathematical functions such as non-uniform rational B-splines (NURBS) to represent geometry and approximate the solution. This allows geometries represented exactly by NURBS in CAD to be preserved during analysis and provides smooth surfaces for contact calculations. However, refining the entire model to resolve a small contact region can substantially increase the computational cost.</p>
         <p>My Ph.D. research developed ways to concentrate accuracy where contact actually happens:</p>
         <ul>
           <li><strong>Varying-order NURBS for 3D frictional contact.</strong> The order of approximation is raised only along the contact surface, while the rest of the body keeps a lower order. I extended this technique to 3D frictional contact with large deformation and sliding, where it gives smoother and more accurate contact forces at little extra cost (<a href="#pub-imeche2026">IMechE Part C 2026</a>).</li>

@@ -1234,11 +1234,17 @@
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting && byId[en.target.id]) {
-          links.forEach(function (a) { a.classList.remove('current'); a.removeAttribute('aria-current'); });
-          byId[en.target.id].classList.add('current');
-          byId[en.target.id].setAttribute('aria-current', 'true');
-        }
+        if (en.isIntersecting) {
+    links.forEach(function (a) {
+        a.classList.remove('current');
+        a.removeAttribute('aria-current');
+    });
+
+    if (byId[en.target.id]) {
+        byId[en.target.id].classList.add('current');
+        byId[en.target.id].setAttribute('aria-current', 'location');
+    }
+  }
       });
     }, { rootMargin: '-35% 0px -60% 0px' });
     document.querySelectorAll('main > section').forEach(function (s) { io.observe(s); });

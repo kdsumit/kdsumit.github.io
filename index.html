@@ -266,7 +266,7 @@
   .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 24rem)); gap: 1rem; margin: .5rem 0 1rem; }
   .figs figure { margin: 0; }
   .figs img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
-  .figs img[src*="neurovascular"] { width: 100%; }
+  .figs.neurovascular { grid-template-columns: minmax(0, 1fr); }
   .figs figcaption { font-size: .95rem; color: var(--muted); margin-top: .4rem; line-height: 1.45; }
   /* Research animations: one per row, the full width of the text column */
   .figs.videos { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
@@ -479,7 +479,7 @@
       </g>
       <text class="hint" id="hint" x="586" y="34" text-anchor="end" aria-hidden="true">Drag the control points</text>
     </svg>
-    <figcaption>A cubic NURBS curve in contact with a rigid body. Drag the control points to modify the curve. Dashed lines show the normal gaps from the curve to the body, dots mark element boundaries, and arrows show the penalty contact force, proportional to the local penetration. <button type="button" class="reset" id="reset">Reset</button><output id="gap" class="sr" aria-live="polite"></output></figcaption>
+    <figcaption>A cubic NURBS curve in contact with a rigid body. Drag the control points to modify the curve. Dashed lines show the normal gaps from the curve to the body, dots mark element boundaries, and arrows illustrate the penalty contact response. <button type="button" class="reset" id="reset">Reset</button><output id="gap" class="sr" aria-live="polite"></output></figcaption>
   </figure>
 </div>
 
@@ -568,7 +568,7 @@
         <p>My current research focuses on computational modeling of neurovascular coupling and cerebral blood flow regulation. I am interested in understanding the interactions between neuronal activity, energy metabolism, vascular responses and tissue oxygen supply under normal and ischemic conditions.</p>
       </div>
       <!-- Optional figure: upload images/research/neurovascular.jpg -->
-      <div class="figs">
+      <div class="figs neurovascular">
         <figure><img src="images/research/neurovascular.svg" alt="Conceptual diagram of neurovascular coupling" onerror="this.closest('figure').remove()"><figcaption>Schematic representation of neurovascular coupling and the interplay between neuronal activity, cerebral blood flow and energy metabolism.</figcaption></figure>
       </div>
     </div>

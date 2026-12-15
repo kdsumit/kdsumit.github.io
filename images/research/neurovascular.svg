@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365" viewBox="0 0 900 365" role="img" aria-labelledby="title desc">
+  <title id="title">Neurovascular coupling and metabolic support</title>
+  <desc id="desc">Neuronal activity influences vasoactive signaling, vascular responses, local cerebral blood flow, and oxygen and glucose delivery to tissue. Neuronal activity increases energy use, while energy metabolism supports neuronal activity. Oxygen and glucose delivery supplies substrates for energy metabolism. This schematic emphasizes the forward neurovascular response and metabolic support, and does not show all metabolic feedback pathways.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="black"/></marker>
+  </defs>
+  <rect width="900" height="365" fill="white"/>
+  <g fill="white" stroke="black" stroke-width="1.6">
+    <rect x="24" y="36" width="240" height="83"/>
+    <rect x="330" y="36" width="240" height="83"/>
+    <rect x="636" y="36" width="240" height="83"/>
+    <rect x="24" y="246" width="240" height="83"/>
+    <rect x="330" y="246" width="240" height="83"/>
+    <rect x="636" y="246" width="240" height="83"/>
+  </g>
+  <g fill="none" stroke="black" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M264 77.5 H330"/>
+    <path d="M570 77.5 H636"/>
+    <path d="M756 119 V246"/>
+    <path d="M636 287.5 H570"/>
+    <path d="M330 287.5 H264"/>
+    <path d="M103 119 V246"/>
+    <path d="M185 246 V119"/>
+  </g>
+  <g fill="black" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle">
+    <text x="144" y="85">Neuronal activity</text>
+    <text x="450" y="85">Vasoactive signaling</text>
+    <text x="756" y="71">Vascular response<tspan x="756" dy="27" font-size="17">(tone and diameter)</tspan></text>
+    <text x="756" y="281">Local cerebral<tspan x="756" dy="27">blood flow</tspan></text>
+    <text x="450" y="281">Oxygen and glucose<tspan x="450" dy="27">delivery to tissue</tspan></text>
+    <text x="144" y="281">Energy metabolism<tspan x="144" dy="27" font-size="17">(ATP production and use)</tspan></text>
+  </g>
+  <g fill="black" font-family="Arial, Helvetica, sans-serif" font-size="15">
+    <text x="94" y="178" text-anchor="end">Energy<tspan x="94" dy="18">demand</tspan></text>
+    <text x="194" y="178">Supports<tspan x="194" dy="18">activity</tspan></text>
+  </g>
+</svg>

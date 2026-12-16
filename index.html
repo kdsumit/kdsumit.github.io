@@ -303,6 +303,17 @@
   .pubs .venue { display: block; font-size: 1rem; color: var(--muted); }
   .pubs .venue em { color: var(--ink); }
   .pubs .acts { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: .35rem; font-family: var(--cond); font-size: .95rem; }
+  .pubs .cite-btn {
+    font: inherit;
+    color: var(--cobalt);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  .pubs .cite-btn:hover {
+      text-decoration: underline;
+  }
   .badge {
     display: inline-block; font-family: var(--cond); font-size: .82rem; line-height: 1.3;
     padding: .05rem .45rem; border-radius: 3px; vertical-align: .12em; margin-left: .35rem;
@@ -1293,7 +1304,135 @@
     if (a) applyFilter('all');
   });
 
+  /* ---------- Copy BibTeX citations ---------- */
+  (function () {
+    var citations = {
+        '10.1002/nme.70328': {
+            key: 'Das2026SelfContact',
+            volume: '127', number: '8', pages: 'e70328'
+        },
+        '10.1177/09544062251386273': {
+            key: 'Das2026VaryingOrder',
+            volume: '240', number: '6', pages: '1983--2001'
+        },
+        '10.1016/j.cma.2025.118539': {
+            key: 'Nath2026IGrNet',
+            volume: '450', pages: '118539'
+        },
+        '10.1177/09544062261501215': {
+            key: 'Konatham2026ShapeOptimization'
+        },
+        '10.1016/j.cma.2025.118313': {
+            key: 'Das2025Adaptive',
+            volume: '446', pages: '118313'
+        },
+        '10.1016/j.triboint.2024.110078': {
+            key: 'Das2024Hertz',
+            volume: '200', pages: '110078'
+        },
+        '10.1007/s11831-024-10111-9': {
+            key: 'Das2024Review',
+            volume: '31', number: '7', pages: '4235--4267'
+        },
+        '10.1007/s40430-024-04712-5': {
+            key: 'Das2024Refinement',
+            volume: '46', number: '4', pages: '175'
+        },
+        '10.1007/978-981-96-8496-0_57': {
+            key: 'Das2026FrictionalContact',
+            type: 'inproceedings',
+            editor: 'R. K. Tyagi and V. Kaushik and S. S. Gautam',
+            series: 'Lecture Notes in Mechanical Engineering',
+            pages: '689--696',
+            publisher: 'Springer',
+            address: 'Singapore'
+        },
+        '10.1007/978-981-96-9521-8_31': {
+            key: 'Mukherjee2026Preprocessor',
+            type: 'inproceedings',
+            editor: 'S. Gupta and P. Srivastava and J. Ramkumar',
+            series: 'Lecture Notes in Mechanical Engineering',
+            pages: '383--391',
+            publisher: 'Springer',
+            address: 'Singapore'
+        },
+        '10.1007/978-981-96-7480-0_40': {
+            key: 'Srinivasulu2026PressureLoads',
+            type: 'inproceedings',
+            editor: 'A. K. Shukla and D. G. Thakur and A. Arabkoohsar',
+            series: 'Lecture Notes in Mechanical Engineering',
+            pages: '505--511',
+            publisher: 'Springer',
+            address: 'Singapore'
+        },
+        '10.1016/j.matpr.2022.05.562': {
+            key: 'Baksi2022HertzianContact',
+            volume: '66', number: '4', pages: '2138--2143'
+        }
+    };
 
+    document.querySelectorAll('#publications .pubs > li')
+        .forEach(function (li) {
+            var acts = li.querySelector('.acts');
+            if (!acts) return;
+
+            var link = acts.querySelector(
+                'a[href^="https://doi.org/"]'
+            );
+            if (!link) return;
+
+            var doi = link.href.replace('https://doi.org/', '');
+            var citation = citations[doi];
+            if (!citation) return;
+
+            var type = citation.type || 'article';
+
+            var fields = {
+                author: li.querySelector('.authors')
+                    .textContent.trim().split(/\s*,\s*/).join(' and '),
+                title: '{' + li.querySelector('.title')
+                    .textContent.trim() + '}',
+                year: li.querySelector('.yr').textContent.trim()
+            };
+
+            fields[type === 'inproceedings' ? 'booktitle' : 'journal'] =
+                li.querySelector('.venue em').textContent.trim();
+
+            Object.keys(citation).forEach(function (k) {
+                if (k !== 'key' && k !== 'type') {
+                    fields[k] = citation[k];
+                }
+            });
+
+            fields.doi = doi;
+
+            var bibtex = '@' + type + '{' + citation.key + ',\n' +
+                Object.keys(fields).map(function (k) {
+                    return '  ' + k + ' = {' + fields[k] + '}';
+                }).join(',\n') + '\n}';
+
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cite-btn';
+            btn.textContent = 'Copy BibTeX';
+            btn.setAttribute('aria-live', 'polite');
+
+            btn.addEventListener('click', async function () {
+                try {
+                    await navigator.clipboard.writeText(bibtex);
+                    btn.textContent = 'Copied!';
+                    setTimeout(function () {
+                        btn.textContent = 'Copy BibTeX';
+                    }, 2000);
+                } catch (e) {
+                    window.prompt('Copy this BibTeX citation:', bibtex);
+                }
+            });
+
+            acts.appendChild(btn);
+        });
+  })();
+  
   /* ---------- Gallery slideshows ---------- */
   (function () {
     var shows = Array.prototype.slice.call(document.querySelectorAll('.gallery .show'));

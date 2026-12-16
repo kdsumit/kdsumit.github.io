@@ -1,1 +1,1 @@
-# Personal Academic Website of Sumit Kumar Das
+# Sumit Kumar Das

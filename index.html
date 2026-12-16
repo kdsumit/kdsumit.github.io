@@ -201,10 +201,10 @@
   }
 
   /* Affiliation strip: logos if uploaded, names otherwise */
-  .affil { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem 3rem; }
+  .affil { margin: 1.5rem 0 0; padding: 0; }
   .affil ul {
-    list-style: none; margin: 0; padding: 1.1rem 0 0; border-top: 1px solid var(--rule);
-    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.25rem;
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.25rem;
   }
   .affil a { display: flex; align-items: center; text-decoration: none; color: var(--muted); font-family: var(--cond); font-size: .98rem; }
   .affil a:hover { color: var(--ink); }
@@ -466,6 +466,14 @@
       <!-- The CV button appears automatically when cv.pdf is in the repository, and hides when it is not. -->
       <li id="cv-link" hidden><a href="cv.pdf">CV (PDF)</a></li>
     </ul>
+    <!-- Affiliation logos. Upload the files in images/logos/ to show logos; until then the names are shown. -->
+    <div class="affil" aria-label="Affiliations">
+      <ul>
+        <li><a href="https://www.kaist.ac.kr/" class="logo"><img src="images/logos/kaist.png" alt="KAIST" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="logo-text">KAIST</span></a></li>
+        <li><a href="https://www.iitg.ac.in/" class="logo square"><img src="images/logos/iitg.png" alt="IIT Guwahati" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="logo-text">IIT Guwahati</span></a></li>
+        <li><a href="https://www.bitsindri.ac.in/" class="logo square"><img src="images/logos/bitsindri.png" alt="BIT Sindri" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="logo-text">BIT Sindri</span></a></li>
+      </ul>
+    </div>
   </div>
 
   <figure class="spline">
@@ -492,15 +500,6 @@
     </svg>
     <figcaption>A cubic NURBS curve in contact with a rigid body. Drag the control points to modify the curve. Dashed lines show the normal gaps from the curve to the body, dots mark element boundaries, and arrows illustrate the penalty contact response. <button type="button" class="reset" id="reset">Reset</button><output id="gap" class="sr" aria-live="polite"></output></figcaption>
   </figure>
-</div>
-
-<!-- Affiliation logos. Upload the files in images/logos/ to show logos; until then the names are shown. -->
-<div class="affil" aria-label="Affiliations">
-  <ul>
-    <li><a href="https://www.kaist.ac.kr/" class="logo"><img src="images/logos/kaist.png" alt="KAIST" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="logo-text">KAIST</span></a></li>
-    <li><a href="https://www.iitg.ac.in/" class="logo square"><img src="images/logos/iitg.png" alt="IIT Guwahati" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="logo-text">IIT Guwahati</span></a></li>
-    <li><a href="https://www.bitsindri.ac.in/" class="logo square"><img src="images/logos/bitsindri.png" alt="BIT Sindri" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="logo-text">BIT Sindri</span></a></li>
-  </ul>
 </div>
 
 <main id="main">
